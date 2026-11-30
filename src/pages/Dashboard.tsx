@@ -11,7 +11,7 @@ import { format, parseISO } from 'date-fns'
 import { es } from 'date-fns/locale'
 
 export default function Dashboard() {
-  const { org, entityId, entities, month, categories, accounts, canEdit, isTitular } = useApp()
+  const { org, entityId, entities, month, categories, accounts, canEdit, canUpload, isTitular } = useApp()
   const [summary, setSummary] = useState<MonthlySummary[]>([])
   const [cats, setCats] = useState<CategoryMonth[]>([])
   const [recurring, setRecurring] = useState<Recurring[]>([])
@@ -100,7 +100,7 @@ export default function Dashboard() {
         <Empty
           title={`Sin movimientos en ${mes}`}
           body="Sube cartolas, estados de cuenta o capturas de pantalla de este mes, o cambia de mes arriba."
-          action={canEdit && <Link to="/importar" className="btn btn-primary">Subir archivos</Link>}
+          action={canUpload && <Link to="/importar" className="btn btn-primary">Subir archivos</Link>}
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 lg:gap-5 [&>*]:min-w-0">

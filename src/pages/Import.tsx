@@ -28,7 +28,7 @@ interface Item {
 const plural = (n: number) => `${n} movimiento${n === 1 ? '' : 's'}`
 
 export default function Import() {
-  const { org, accounts, canEdit, refreshOrg } = useApp()
+  const { org, accounts, canUpload, refreshOrg } = useApp()
   const [params] = useSearchParams()
   const presetAccount = params.get('cuenta') ?? ''
   const [items, setItems] = useState<Item[]>([])
@@ -90,7 +90,7 @@ export default function Import() {
   }
 
   if (!org) return null
-  if (!canEdit) return <PageHeader title="Subir archivos" subtitle="Tu acceso es de solo lectura. Pide permiso para subir archivos a quien administra la organización." />
+  if (!canUpload) return <PageHeader title="Subir archivos" subtitle="Tu acceso es de solo lectura. Pide permiso para subir archivos a quien administra la organización." />
 
   return (
     <div className="max-w-3xl">

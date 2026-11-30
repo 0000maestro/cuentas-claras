@@ -341,7 +341,7 @@ function AccessTab() {
         <div className="flex gap-2">
           <input className="input" type="email" placeholder="correo@ejemplo.com" value={email} onChange={e => setEmail(e.target.value)} />
           <select className="input w-auto" value={role} onChange={e => setRole(e.target.value)}>
-            <option value="viewer">Ver</option><option value="admin">Administrar</option><option value="owner">Dueño</option>
+            <option value="viewer">Ver</option><option value="uploader">Ver y subir archivos</option><option value="admin">Administrar</option><option value="owner">Dueño</option>
           </select>
           <button className="btn btn-primary shrink-0" onClick={invite} disabled={!email.includes('@')}>Invitar</button>
         </div>
@@ -363,7 +363,7 @@ function AccessTab() {
     </div>
   )
 }
-function roleLabel(r: string) { return r === 'owner' ? 'Dueño' : r === 'admin' ? 'Administrar' : 'Ver' }
+function roleLabel(r: string) { return r === 'owner' ? 'Dueño' : r === 'admin' ? 'Administrar' : r === 'uploader' ? 'Ver y subir archivos' : 'Ver' }
 
 /* ---------------- Formulario genérico ---------------- */
 interface FieldDef { key: string; label: string; type?: string; options?: (string[] | [string, string])[]; allowCustom?: boolean }
