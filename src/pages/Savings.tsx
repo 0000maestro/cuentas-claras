@@ -213,7 +213,7 @@ function Markdown({ text }: { text: string }) {
 }
 
 function SavingDetail({ saving, onClose, onChanged }: { saving: SavingEvent; onClose: () => void; onChanged: () => void }) {
-  const { org, canEdit, accounts } = useApp()
+  const { org, canEdit, canAdmin, accounts } = useApp()
   const [s, setS] = useState(saving)
   const [ops, setOps] = useState<ProcessOperation[]>([])
   const [linked, setLinked] = useState<Record<number, Transaction>>({})
@@ -304,8 +304,8 @@ function SavingDetail({ saving, onClose, onChanged }: { saving: SavingEvent; onC
 
       {s.kind === 'proceso' && (
         <div className="mb-4">
-          <OpsTable title="Antes (línea base)" ops={before} linked={linked} canDelete={canEdit && open} onDelete={removeOp} />
-          <OpsTable title="Después (proceso nuevo)" ops={after} linked={linked} canDelete={canEdit && open} onDelete={removeOp} />
+          <OpsTable title="Antes (línea base)" ops={before} linked={linked} canDelete={canAdmin && open} onDelete={removeOp} />
+          <OpsTable title="Después (proceso nuevo)" ops={after} linked={linked} canDelete={canAdmin && open} onDelete={removeOp} />
           {canEdit && open && org && <AddOperation saving={s} accounts={accounts} onAdded={refresh} />}
         </div>
       )}
@@ -314,9 +314,9 @@ function SavingDetail({ saving, onClose, onChanged }: { saving: SavingEvent; onC
 
       {canEdit && (
         <div className="flex justify-between pt-3 border-t border-line">
-          <div>{open && <button className="btn btn-ghost text-bad" onClick={removeSaving}>Eliminar</button>}</div>
+          <div>{canAdmin && open && <button className="btn btn-ghost text-bad" onClick={removeSaving}>Eliminar</button>}</div>
           <div>
-            {s.commission_status === 'devengada' && <button className="btn btn-primary" onClick={() => setPayOpen(true)}>Marcar comisión pagada</button>}
+            {canAdmin && s.commission_status === 'devengada' && <button className="btn btn-primary" onClick={() => setPayOpen(true)}>Marcar comisión pagada</button>}
           </div>
         </div>
       )}

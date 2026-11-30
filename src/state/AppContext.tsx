@@ -15,8 +15,10 @@ interface AppState {
   org: Organization | null
   role: Role | null
   canEdit: boolean
-  /** puede subir archivos (owner, admin o "Ver y subir") */
+  /** puede subir archivos (owner, admin o cliente) */
   canUpload: boolean
+  /** owner o admin: accesos, comisión y borrar movimientos, cargas y ahorros */
+  canAdmin: boolean
   /** true si la organización es tuya (no estás como asesor en la de un cliente) */
   isTitular: boolean
   /** cómo se llama tu papel en una organización: 'Tu cuenta' o 'Asesor' / 'Cliente' / 'Solo ver' */
@@ -132,21 +134,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // titular = la organización es tuya: eres administrador cliente, o eres dueño y no hay un cliente con quien la compartes
   const titularOf = useCallback((id: string | null) => {
     const r = myRole(id)
-    if (r === 'admin' || r === 'uploader') return true
+    if (r === 'admin' || r === 'client') return true
     if (r !== 'owner') return false
-    return !memberships.some(m => m.org_id === id && m.user_id !== uid && (m.role === 'admin' || m.role === 'uploader'))
+    return !memberships.some(m => m.org_id === id && m.user_id !== uid && (m.role === 'admin' || m.role === 'client'))
   }, [myRole, memberships, uid])
   const roleLabel = useCallback((id: string) => {
     const r = myRole(id)
     if (r === 'viewer') return 'Solo ver'
-    if (r === 'uploader') return 'Ver y subir archivos'
     return titularOf(id) ? 'Tu cuenta' : 'Asesor'
   }, [myRole, titularOf])
 
   const value: AppState = {
     session, loadingSession, orgs, memberships, org, role,
-    canEdit: role === 'owner' || role === 'admin',
-    canUpload: role === 'owner' || role === 'admin' || role === 'uploader',
+    canEdit: role === 'owner' || role === 'admin' || role === 'client',
+    canUpload: role === 'owner' || role === 'admin' || role === 'client',
+    canAdmin: role === 'owner' || role === 'admin',
     isTitular: titularOf(orgId),
     roleLabel,
     setOrgId, entities, accounts, categories, entityId, setEntityId, month, setMonth,

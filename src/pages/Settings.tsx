@@ -9,7 +9,7 @@ import { Chip, Field, Modal, PageHeader } from '../components/ui'
 type Tab = 'entidades' | 'cuentas' | 'reglas' | 'categorias' | 'acceso' | 'meta'
 
 export default function Settings() {
-  const { org, canEdit, role } = useApp()
+  const { org, canEdit, canAdmin, role } = useApp()
   const [tab, setTab] = useState<Tab>('cuentas')
   if (!org) return null
   if (!canEdit) return <PageHeader title="Configuración" subtitle={`Tu acceso es de solo lectura (${role}). Pide a quien administra la organización los cambios que necesites.`} />
@@ -20,7 +20,7 @@ export default function Settings() {
     { id: 'reglas', label: 'Reglas' },
     { id: 'categorias', label: 'Categorías' },
     { id: 'meta', label: 'Meta de recorte' },
-    { id: 'acceso', label: 'Acceso' },
+    ...(canAdmin ? [{ id: 'acceso' as Tab, label: 'Acceso' }] : []),
   ]
 
   return (
@@ -36,7 +36,7 @@ export default function Settings() {
       {tab === 'reglas' && <RulesTab />}
       {tab === 'categorias' && <CategoriesTab />}
       {tab === 'meta' && <GoalTab />}
-      {tab === 'acceso' && <AccessTab />}
+      {tab === 'acceso' && canAdmin && <AccessTab />}
     </div>
   )
 }
@@ -341,7 +341,7 @@ function AccessTab() {
         <div className="flex gap-2">
           <input className="input" type="email" placeholder="correo@ejemplo.com" value={email} onChange={e => setEmail(e.target.value)} />
           <select className="input w-auto" value={role} onChange={e => setRole(e.target.value)}>
-            <option value="viewer">Ver</option><option value="uploader">Ver y subir archivos</option><option value="admin">Administrar</option><option value="owner">Dueño</option>
+            <option value="viewer">Ver</option><option value="client">Cliente (ve, sube y ordena)</option><option value="admin">Administrar</option><option value="owner">Dueño</option>
           </select>
           <button className="btn btn-primary shrink-0" onClick={invite} disabled={!email.includes('@')}>Invitar</button>
         </div>
@@ -363,7 +363,7 @@ function AccessTab() {
     </div>
   )
 }
-function roleLabel(r: string) { return r === 'owner' ? 'Dueño' : r === 'admin' ? 'Administrar' : r === 'uploader' ? 'Ver y subir archivos' : 'Ver' }
+function roleLabel(r: string) { return r === 'owner' ? 'Dueño' : r === 'admin' ? 'Administrar' : r === 'client' ? 'Cliente' : 'Ver' }
 
 /* ---------------- Formulario genérico ---------------- */
 interface FieldDef { key: string; label: string; type?: string; options?: (string[] | [string, string])[]; allowCustom?: boolean }

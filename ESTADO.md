@@ -11,14 +11,18 @@ en el repo `0000maestro/cesar-petersen` (carpeta `general/`).
 Cloudflare Pages conectado a este repo: **un push a `main` publica en producción**. Base: Supabase "Conciliation"
 (`aunolkfukvcjsrbvbvzd`); las migraciones de `supabase/migrations/` se aplican a mano (pedir OK a Elí).
 
-## Trabajo en curso
-- **Rama `rol-subir-archivos` (sin publicar):** rol nuevo **"Ver y subir archivos"** (`uploader`): ve todo y puede
-  subir cartolas, PDF, Excel y capturas, sin poder cambiar nada más. Migración `008_rol_subir_archivos.sql`
-  **todavía NO aplicada** (necesita OK de Elí). Orden para publicar: 1) aplicar la migración 008,
-  2) unir la rama a `main`, 3) pasar a César (org "Cesar Petersen") de `viewer` a `uploader`.
+## Roles (desde el 30-11-2026)
+| Rol | Quién | Qué puede |
+|---|---|---|
+| `owner` | Elí | Todo. |
+| `admin` | — | Todo (asesor). |
+| `client` ("Cliente") | César | Ve todo, **sube** cartolas/PDF/Excel/capturas y **ordena** su plata: movimientos, categorías, reglas, costos recurrentes, deudas, cuentas, empresas y ahorros. **No** puede: dar/quitar accesos, cambiar el acuerdo, cambiar el % o el monto de la comisión ni marcarla pagada, ni borrar movimientos, cargas, ahorros u operaciones (rastro de auditoría). Sí puede aceptar el acuerdo. |
+| `viewer` ("Solo ver") | — | Solo mira. |
 
-## Accesos (30-11-2026)
-- Elí: owner. César: **viewer ("Solo ver")** desde el 30-11-2026; pasará a "Ver y subir archivos" cuando se publique la rama.
+- Migración `008_rol_cliente.sql` (aplicada el 30-11-2026 con OK de Elí): `can_edit_org` incluye `client`;
+  `can_admin_org` (owner/admin) para accesos, acuerdo y borrados; trigger `savings_commission_guard` protege la comisión.
+- Probado contra la base simulando a César (todo se deshizo al final): ve 340 movimientos, edita, crea reglas, sube;
+  no borra movimientos, no ve invitaciones, no cambia la comisión; `verify_savings` funciona tras sus cargas.
 
 ## No hacer
 - No pasar Supabase a Pro ni gastar sin OK de Elí. No subir montos ni correos de
